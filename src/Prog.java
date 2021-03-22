@@ -1,7 +1,11 @@
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Map;
@@ -29,6 +33,35 @@ public class Prog {
         ArrayList<String> list = new ArrayList<String>();
         File file=new File(path);
         
+        
+        BufferedReader br = null;
+        String line = "";
+        
+        try {
+            
+            br = new BufferedReader(new InputStreamReader(new FileInputStream(file),"UTF-8"));
+            
+            while ((line = br.readLine()) != null) {
+                
+            StringTokenizer fr = new StringTokenizer(line," ;:/,*.-_\\\\'.!?;,()0123456789^’");    
+            
+            while (fr.hasMoreTokens())
+                list.add(fr.nextToken().toLowerCase());
+            }
+            
+        } catch (FileNotFoundException ex) {
+            Logger.getLogger(Prog.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (UnsupportedEncodingException ex) {
+            Logger.getLogger(Prog.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (IOException ex) {
+            Logger.getLogger(Prog.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+        
+        
+        
+        /*    // y avait un problème d'encodage car l'exécutable .jar n'utilise pas UTF-8
+        
         Scanner read_textfile = null;
 		 
         try {
@@ -49,6 +82,8 @@ public class Prog {
                 list.add(fr.nextToken().toLowerCase());
 
         }
+
+        */
         
         return list;
     }
