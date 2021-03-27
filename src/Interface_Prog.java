@@ -248,6 +248,8 @@ public class Interface_Prog extends javax.swing.JFrame {
     
     }
     
+    
+    
     void traitement(){
         
         clear_lists(); // pour reinit les listes au cas où l'utilisateur rouvre de nouveaux fichiers
@@ -260,7 +262,11 @@ public class Interface_Prog extends javax.swing.JFrame {
         jTable1.getColumnModel().getColumn(0).setMaxWidth(50);
         jTable1.getColumnModel().getColumn(1).setMinWidth(900);
         
+        
+        //stop = Prog.lire_fichier_vers_liste("stopwords_fr.txt");
+        stop = Prog.lire_fichier_vers_liste(file_stopWords.getPath());
     
+        long nb_mots_doc_fusion = 0;
         for (int i = 0; i < files.length; i++) {
             //System.out.println("file n°" + i + "= " + files[i].getPath());
             
@@ -271,12 +277,25 @@ public class Interface_Prog extends javax.swing.JFrame {
             jTable1.setValueAt(files[i].getAbsolutePath(), i, 1);
             jTable1.setValueAt(list_temp.size(), i, 2);
             
+            
+            // préparer la liste des documents pour la création du fichier CSV
+            ArrayList<String> list_tokens = Prog.elimination_des_mots_vides(list_temp, stop);
+            ArrayList<String> list_tokens_tronc = Prog.troncature(list_tokens, 7);
+            Map<String, Long> list_triee = Prog.trier_liste_tokens(list_tokens_tronc);
+        
+            System.out.println(list_triee.toString());
+            Prog.Document_infos document = new Prog.Document_infos(i, files[i].getAbsolutePath(),  list_temp.size(), list_triee.size());
+            list_docs.add(document);
+            
+            nb_mots_doc_fusion += list_temp.size();
+            
         }
+        
+        
         
         //System.out.println("list = " + list.toString());
         
-        //stop = Prog.lire_fichier_vers_liste("stopwords_fr.txt");
-        stop = Prog.lire_fichier_vers_liste(file_stopWords.getPath());
+        
         
         jTable2.setValueAt(0, 0, 0);
         jTable2.setValueAt(file_stopWords.getAbsolutePath(), 0, 1);
@@ -289,6 +308,14 @@ public class Interface_Prog extends javax.swing.JFrame {
         
         index_inverse = Prog.tout(files, file_stopWords, 7);
         
+        // ajouter index_fusion à la fin du fichier CSV
+        Prog.Document_infos document_fusionne = new Prog.Document_infos();
+        document_fusionne.nb_mots_debut = nb_mots_doc_fusion;
+        document_fusionne.nb_mots_final = index_inverse.size();
+        
+        list_docs.add(document_fusionne);
+        
+        System.out.println(list_docs.toString());
         
     }
     
@@ -300,6 +327,8 @@ public class Interface_Prog extends javax.swing.JFrame {
         list_tokens_tronc.clear();
         list_triee.clear();
         index_inverse.clear();
+        
+        list_docs.clear();
         
     }
     
@@ -313,6 +342,8 @@ public class Interface_Prog extends javax.swing.JFrame {
     public static Map<String, Frequence_Doc> index_inverse = new TreeMap<>();
     public static File[] files;
     public static File file_stopWords;
+    
+    public static ArrayList<Prog.Document_infos> list_docs = new ArrayList<>();
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;

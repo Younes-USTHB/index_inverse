@@ -207,4 +207,40 @@ public class Prog {
         System.out.println(print);
     }
     
+    public static class Document_infos{
+        public int id;
+        public String path;
+        public String nom_fichier;
+        public long nb_mots_debut;
+        public long nb_mots_final;
+
+        public Document_infos(int id, String path, long nb_mots_debut, long nb_mots_final) {
+            this.id = id;
+            this.path = path;
+            
+            this.nom_fichier = new File(path).getName();
+            this.nb_mots_debut = nb_mots_debut;
+            this.nb_mots_final = nb_mots_final;
+        }
+        
+        public Document_infos() {
+            
+            this.id = -1;
+            this.path = "";
+            
+            this.nom_fichier = "Index inversé (document fusionné)";
+            this.nb_mots_debut = 0;
+            this.nb_mots_final = 0;
+        }
+
+        @Override
+        public String toString() {
+            return "Document_infos{" + "id=" + id + ", path=" + path + ", nom_fichier=" + nom_fichier + ", nb_mots_debut=" + nb_mots_debut + ", nb_mots_final=" + nb_mots_final + '}';
+        }
+        
+        
+        
+        
+    }
+    
 }

@@ -123,6 +123,7 @@ public class Interface_Index extends javax.swing.JFrame {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
         creer_fichier_CSV();
+        creer_fichier_Collection_CSV();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
@@ -230,6 +231,48 @@ public class Interface_Index extends javax.swing.JFrame {
         
         jLabel2.setText("<html>Fichier CSV est créé avec succès !!!<br>Chemin du fichier: " + file.getAbsolutePath() + 
                 "<br>Remarque: il faut régler le paramètre de séparation avec ';' pour pouvoir le lire correctement" + "</html>");
+    }
+    
+    void creer_fichier_Collection_CSV(){
+    
+    
+        File file = new File("Collection.csv");
+        PrintWriter writer = null;
+        
+        
+        try {
+            writer = new PrintWriter(file, "ISO-8859-1");
+        } catch (FileNotFoundException ex) {
+            Logger.getLogger(Interface_Index.class.getName()).log(Level.SEVERE, null, ex);
+        } catch (UnsupportedEncodingException ex) {
+            Logger.getLogger(Interface_Index.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
+        String sep = ";";  // ça dépend des réglages excel
+        
+        writer.println("Id"+ sep +"Path" + sep + "Nom_fichier" + sep +"nb_mots_initial" + sep + "nb_mots_final");
+        
+        for (int i = 0; i < Interface_Prog.list_docs.size(); i++) {
+            
+            Prog.Document_infos document = Interface_Prog.list_docs.get(i);
+            
+            if(i == Interface_Prog.list_docs.size() -1){
+                document.path = new File("index_inversé.csv").getAbsolutePath();
+                document.nom_fichier = "index_inversé.csv";
+            }
+                
+            
+            writer.print(document.id + sep + document.path + sep + document.nom_fichier + sep + document.nb_mots_debut + sep + document.nb_mots_final + "\n");
+            
+            
+        }
+        
+        
+        writer.close();
+        
+        jLabel2.setText("<html>Fichiers CSV sont créés avec succès !!!<br>Chemin du fichier Collection: " + file.getAbsolutePath() + 
+                "<br>Chemin du fichier index_inversé: " + (new File("index_inversé.csv").getAbsolutePath()) + 
+                "<br>Remarque: il faut régler le paramètre de séparation avec   ';'   pour pouvoir les lire correctement" + "</html>");
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
